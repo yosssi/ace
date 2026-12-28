@@ -28,6 +28,14 @@ func TestFormatter(t *testing.T) {
 	}{
 		{
 			template: `
+{{if true}}
+  span foo
+{{end}}
+`,
+			expect: `<span>foo</span>`,
+		},
+		{
+			template: `
 a
   span foo
 `,

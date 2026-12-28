@@ -31,7 +31,7 @@ func (e *action) WriteTo(w io.Writer) (int64, error) {
 }
 
 func (e *action) IsBlockElement() bool {
-	return e.parent.IsBlockElement()
+	return e.parent != nil && e.parent.IsBlockElement()
 }
 func (e *action) IsControlElement() bool {
 	return true
